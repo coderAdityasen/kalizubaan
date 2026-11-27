@@ -26,8 +26,8 @@ export function Navbar() {
     <>
       {/* Top announcement strip */}
       <div className="bg-ink-900 text-white">
-        <div className="container-kz flex h-9 items-center justify-center gap-6 text-xs sm:justify-between">
-          <p className="truncate">
+        <div className="container-kz flex h-9 items-center justify-center gap-6 text-[11px] sm:justify-between sm:text-xs">
+          <p className="min-w-0 truncate">
             🙏 <span>ज्योतिषी से सीधी बात करें</span>
             <span className="mx-2 text-brand-400">•</span>
             Free consultation on video call
@@ -45,8 +45,9 @@ export function Navbar() {
         }`}
       >
         <nav className="container-kz flex h-16 items-center justify-between md:h-[72px]">
-          <Link href="/" aria-label="Kalizubaan home">
-            <Logo size={42} />
+          <Link href="/" aria-label="Kalizubaan home" className="min-w-0">
+            <Logo size={38} className="sm:hidden" />
+            <Logo size={42} className="hidden sm:inline-flex" />
           </Link>
 
           <div className="hidden items-center gap-1 lg:flex">
@@ -91,7 +92,7 @@ export function Navbar() {
 
         <div
           className={`overflow-hidden border-gray-100 bg-white transition-all duration-300 lg:hidden ${
-            open ? "max-h-[28rem] border-t" : "max-h-0"
+            open ? "max-h-[calc(100dvh-6rem)] overflow-y-auto border-t" : "max-h-0"
           }`}
         >
           <div className="container-kz flex flex-col gap-1 py-4">

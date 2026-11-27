@@ -21,7 +21,7 @@ export function NextSlots({ slots }: { slots: PublicSlot[] }) {
   const days = groupByDay(slots).slice(0, 2);
 
   return (
-    <section className="container-kz pt-16">
+    <section className="container-kz pt-12 sm:pt-16">
       <SectionTitle
         hindi="आज ही बात करें"
         title="Next available consultation times"
@@ -38,7 +38,7 @@ export function NextSlots({ slots }: { slots: PublicSlot[] }) {
         <div className="mx-auto mt-8 grid max-w-4xl gap-4 md:grid-cols-2">
           {days.map((d) => (
             <div key={d.key} className="kz-card">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-bold text-ink-900">
                   📅 {relativeDayLabel(d.key, d.slots[0].startsAt)}
                 </p>
@@ -81,9 +81,9 @@ export function NextAvailableBadge({ slot }: { slot?: PublicSlot }) {
   return (
     <Link
       href={`/book?slot=${slot.id}`}
-      className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm font-semibold text-ink-900 shadow-sm ring-1 ring-black/5 transition hover:bg-white"
+      className="mt-5 inline-flex max-w-full items-center gap-2 rounded-full bg-white/80 px-3.5 py-2 text-xs font-semibold text-ink-900 shadow-sm ring-1 ring-black/5 transition hover:bg-white sm:px-4 sm:text-sm"
     >
-      <span className="relative flex h-2.5 w-2.5">
+      <span className="relative flex h-2.5 w-2.5 shrink-0">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
         <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
       </span>

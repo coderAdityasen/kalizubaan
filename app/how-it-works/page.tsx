@@ -20,7 +20,7 @@ export default function HowItWorksPage() {
         subtitle="No app, no account, no payment. कुछ ही मिनटों में बुकिंग करें।"
       />
       <section className="container-kz py-14">
-        <ol className="relative mx-auto max-w-3xl space-y-6 border-l-2 border-dashed border-brand-400 pl-8 sm:pl-10">
+        <ol className="relative ml-5 max-w-3xl space-y-6 border-l-2 border-dashed border-brand-400 pl-8 sm:mx-auto sm:pl-10">
           {steps.map((step) => (
             <li key={step.n} className="relative">
               <span className="absolute -left-[3.05rem] top-4 grid h-10 w-10 place-items-center rounded-full bg-brand-400 font-extrabold text-ink-900 shadow ring-4 ring-white sm:-left-[3.55rem]">

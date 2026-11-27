@@ -212,8 +212,8 @@ export function BookingFlow({ initialSlots = [] }: { initialSlots?: PublicSlot[]
   /* ----------------------------- MAIN FLOW ----------------------------- */
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-      <div className="kz-card p-0">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="kz-card min-w-0 p-0">
         {/* Stepper */}
         <div className="flex border-b border-gray-100">
           {["Choose time", "Your details"].map((label, i) => {
@@ -221,7 +221,7 @@ export function BookingFlow({ initialSlots = [] }: { initialSlots?: PublicSlot[]
             return (
               <div
                 key={label}
-                className={`flex flex-1 items-center justify-center gap-2 py-4 text-sm font-semibold ${
+                className={`flex flex-1 items-center justify-center gap-2 py-3.5 text-[13px] font-semibold sm:py-4 sm:text-sm ${
                   active ? "text-ink-900" : "text-ink-400"
                 } ${i === (phase === "details" ? 1 : 0) ? "border-b-[3px] border-brand-400" : ""}`}
               >
@@ -238,7 +238,7 @@ export function BookingFlow({ initialSlots = [] }: { initialSlots?: PublicSlot[]
           })}
         </div>
 
-        <div className="p-5 sm:p-6">
+        <div className="p-4 min-[400px]:p-5 sm:p-6">
           {phase === "choose" && (
             <>
               <div className="flex items-center justify-between gap-3">
@@ -251,7 +251,7 @@ export function BookingFlow({ initialSlots = [] }: { initialSlots?: PublicSlot[]
                   Live availability
                 </span>
               </div>
-              <div className="mt-3 flex gap-2.5 overflow-x-auto pb-2">
+              <div className="kz-scroll -mx-4 mt-3 flex gap-2.5 overflow-x-auto px-4 pb-2 min-[400px]:-mx-5 min-[400px]:px-5 sm:-mx-6 sm:px-6">
                 {days.map((d) => {
                   const p = dayParts(d.slots[0].startsAt);
                   const isActive = activeDay === d.key;
@@ -320,7 +320,7 @@ export function BookingFlow({ initialSlots = [] }: { initialSlots?: PublicSlot[]
           {phase === "details" && selected && (
             <form onSubmit={submit} className="space-y-5">
               <div className="flex items-center justify-between gap-3 rounded-xl bg-brand-50 px-4 py-3 ring-1 ring-brand-200">
-                <div className="text-sm">
+                <div className="min-w-0 text-sm">
                   <p className="text-ink-500">Your consultation</p>
                   <p className="font-bold text-ink-900">
                     {longDate(selected.startsAt)} · {formatTime(selected.startsAt)}
@@ -360,7 +360,7 @@ export function BookingFlow({ initialSlots = [] }: { initialSlots?: PublicSlot[]
                   </span>
                   <input
                     id="phone"
-                    className="kz-input rounded-l-none"
+                    className="kz-input min-w-0 flex-1 rounded-l-none"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="98765 43210"

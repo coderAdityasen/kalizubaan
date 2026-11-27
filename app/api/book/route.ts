@@ -45,29 +45,38 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    // Atomically claim the slot: only succeeds if it's still free & active.
-    const claimed = await prisma.slot.updateMany({
-      where: { id: slotId, isBooked: false, isActive: true, startsAt: { gte: new Date() } },
-      data: { isBooked: true },
-    });
-    if (claimed.count === 0) {
+    // ONE database round-trip: atomically claim the slot (only if it's still
+    // free, active and in the future) and insert the booking in the same
+    // statement. If the slot was taken, nothing is inserted.
+    const bookingId = `bk_${crypto.randomUUID().replace(/-/g, "")}`;
+    const rows = await prisma.$queryRaw<
+      { id: string; startsAt: Date; endsAt: Date }[]
+    >`
+      WITH claimed AS (
+        UPDATE "Slot" SET "isBooked" = true
+        WHERE id = ${slotId} AND "isBooked" = false AND "isActive" = true
+          AND "startsAt" >= now()
+        RETURNING id, "startsAt", "endsAt"
+      ),
+      ins AS (
+        INSERT INTO "Booking" (id, name, phone, concern, status, notified, "createdAt", "slotId")
+        SELECT ${bookingId}, ${name}, ${phoneRaw}, ${concern || null},
+               'PENDING'::"BookingStatus", false, now(), claimed.id
+        FROM claimed
+        RETURNING id, "slotId"
+      )
+      SELECT ins.id, claimed."startsAt", claimed."endsAt"
+      FROM ins JOIN claimed ON claimed.id = ins."slotId"
+    `;
+
+    if (rows.length === 0) {
       return NextResponse.json(
-        { error: "Sorry, that slot was just taken. Please pick another time." },
+        { error: "Sorry, that time was just booked. Please pick another time." },
         { status: 409 },
       );
     }
-
-    // One round-trip: create the booking and get its slot back.
-    const booking = await prisma.booking.create({
-      data: {
-        name,
-        phone: phoneRaw,
-        concern: concern || null,
-        slotId,
-      },
-      include: { slot: true },
-    });
-    const slot = booking.slot;
+    const booking = { id: rows[0].id, name };
+    const slot = { startsAt: rows[0].startsAt, endsAt: rows[0].endsAt };
 
     // Update cached pages so this time disappears for other visitors.
     refreshAvailabilityPages();

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { siteConfig } from "@/lib/site";
 import { Navbar } from "@/components/Navbar";
@@ -52,6 +53,7 @@ export const viewport: Viewport = {
   themeColor: "#ffcf06",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 function StructuredData() {
@@ -117,6 +119,13 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <StickyBookBar />
+        {/* Umami analytics — loads after the page is interactive (non-blocking). */}
+        <Script
+          src="https://umami-nu-eosin.vercel.app/script.js"
+          data-website-id="42eaba06-6a90-4b1d-a504-785ddf302757"
+          strategy="afterInteractive"
+          defer
+        />
       </body>
     </html>
   );

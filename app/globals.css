@@ -13,6 +13,13 @@
   }
   body {
     @apply bg-white font-sans text-ink-800 antialiased;
+    /* Never allow sideways scrolling on phones (clip keeps sticky headers working). */
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  img,
+  svg {
+    max-width: 100%;
   }
   ::selection {
     @apply bg-brand-300 text-ink-900;
@@ -98,6 +105,24 @@
 }
 .legal strong {
   @apply text-ink-900;
+}
+
+/* Horizontal swipe rows (date picker etc.) without a visible scrollbar */
+.kz-scroll {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+.kz-scroll::-webkit-scrollbar {
+  display: none;
+}
+.kz-scroll > * {
+  scroll-snap-align: start;
+}
+
+/* Bottom padding that respects the iPhone home bar */
+.kz-safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
 /* Shimmer skeleton for loading states */

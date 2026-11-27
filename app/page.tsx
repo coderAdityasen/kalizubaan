@@ -39,13 +39,13 @@ export default async function HomePage() {
       {/* ================= HERO ================= */}
       <section className="relative overflow-hidden bg-gradient-to-br from-brand-300 via-brand-400 to-brand-500">
         <div className="kz-dots absolute inset-0" />
-        <div className="container-kz relative grid items-center gap-10 pb-24 pt-10 md:grid-cols-2 md:pb-28 md:pt-14">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-ink-900 px-4 py-1.5 text-xs font-semibold text-brand-400">
+        <div className="container-kz relative grid items-center gap-10 pb-24 pt-8 sm:pt-10 lg:grid-cols-2 lg:pb-28 lg:pt-14">
+          <div className="min-w-0">
+            <span className="inline-flex items-center gap-2 rounded-full bg-ink-900 px-3 py-1.5 text-[11px] font-semibold text-brand-400 sm:px-4 sm:text-xs">
               <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
               India&apos;s Trusted Astrology Consultation
             </span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] text-ink-900 sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-5 text-[2.1rem] font-extrabold leading-[1.1] text-ink-900 min-[400px]:text-4xl sm:text-5xl lg:text-[3.4rem]">
               Talk to Astrologer
               <br />
               <span className="relative inline-block">
@@ -54,15 +54,15 @@ export default async function HomePage() {
               </span>{" "}
               on Video Call
             </h1>
-            <p className="mt-4 text-xl font-semibold text-ink-800">
+            <p className="mt-4 text-lg font-semibold text-ink-800 sm:text-xl">
               ज्योतिषी से सीधी बात करें — अपनी समस्या का समाधान पाएं
             </p>
-            <p className="mt-3 max-w-xl text-base text-ink-800/85">
+            <p className="mt-3 max-w-xl text-[15px] text-ink-800/85 sm:text-base">
               Shaadi, love, career, naukri, business, kundli dosh — ask an
               experienced Vedic astrologer face-to-face. No sign-up, no charges.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
               <Link href="/book" className="kz-btn-dark px-8 py-4 text-base">
                 📹 Book Free Consultation
               </Link>
@@ -72,7 +72,7 @@ export default async function HomePage() {
             </div>
             <NextAvailableBadge slot={slots[0]} />
 
-            <ul className="mt-7 grid max-w-md grid-cols-2 gap-x-4 gap-y-2 text-sm font-medium text-ink-900">
+            <ul className="mt-7 grid max-w-md grid-cols-1 gap-x-4 gap-y-2 text-sm font-medium text-ink-900 min-[380px]:grid-cols-2">
               {["100% Free consultation", "Real Vedic astrologer", "Hindi & English", "Private & confidential"].map(
                 (t) => (
                   <li key={t} className="flex items-center gap-2">
@@ -85,8 +85,8 @@ export default async function HomePage() {
           </div>
 
           {/* Video-call mock card */}
-          <div className="relative mx-auto w-full max-w-sm">
-            <div className="absolute -inset-4 rotate-3 rounded-[2rem] bg-white/40" />
+          <div className="relative mx-auto w-full max-w-[340px] sm:max-w-sm">
+            <div className="absolute -inset-3 rotate-3 rounded-[2rem] bg-white/40 sm:-inset-4" />
             <div className="relative overflow-hidden rounded-[2rem] bg-white shadow-2xl">
               <div className="relative bg-gradient-to-br from-night-800 to-night-950 px-6 pb-8 pt-6 text-center">
                 <div className="flex items-center justify-between text-[11px] text-white/70">
@@ -128,17 +128,17 @@ export default async function HomePage() {
 
       {/* ================= QUICK SERVICE TILES ================= */}
       <section className="container-kz relative z-10 -mt-14">
-        <div className="grid grid-cols-2 gap-3 rounded-3xl bg-white p-3 shadow-[0_12px_40px_rgba(0,0,0,0.10)] sm:gap-4 sm:p-5 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 rounded-3xl bg-white p-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.10)] sm:gap-4 sm:p-5 md:grid-cols-4">
           {quickServices.map((s) => (
             <Link
               key={s.title}
               href={bookHref(s.topic)}
-              className="group flex flex-col items-center gap-3 rounded-2xl p-4 text-center transition hover:bg-brand-50"
+              className="group flex flex-col items-center gap-2.5 rounded-2xl p-3 text-center transition hover:bg-brand-50 sm:gap-3 sm:p-4"
             >
-              <span className="grid h-16 w-16 place-items-center rounded-full border-2 border-brand-400 bg-brand-50 text-3xl transition group-hover:scale-105 group-hover:bg-brand-400">
+              <span className="grid h-14 w-14 place-items-center rounded-full border-2 border-brand-400 bg-brand-50 text-2xl transition group-hover:scale-105 group-hover:bg-brand-400 sm:h-16 sm:w-16 sm:text-3xl">
                 {s.icon}
               </span>
-              <span className="text-sm font-bold text-ink-900">{s.title}</span>
+              <span className="text-[13px] font-bold leading-snug text-ink-900 sm:text-sm">{s.title}</span>
             </Link>
           ))}
         </div>
@@ -148,7 +148,7 @@ export default async function HomePage() {
       <NextSlots slots={slots} />
 
       {/* ================= POPULAR QUESTIONS ================= */}
-      <section className="container-kz py-16">
+      <section className="container-kz py-12 sm:py-16">
         <SectionTitle
           hindi="आपके सवाल, हमारे जवाब"
           title="What do you want to ask the astrologer?"
@@ -202,20 +202,19 @@ export default async function HomePage() {
           title="Choose your Rashi"
           subtitle="Pick your zodiac sign and ask the astrologer what the planets have in store for you."
         />
-        <div className="mt-10 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+        <div className="mt-10 grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6">
           {rashis.map((r) => (
             <Link
               key={r.en}
               href={bookHref(`${r.en} rashi (${r.west})`)}
-              className="kz-card kz-card-hover flex flex-col items-center p-4 text-center"
+              className="kz-card kz-card-hover flex min-w-0 flex-col items-center px-2 py-4 text-center sm:p-4"
             >
-              <span className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-brand-300 to-brand-500 text-3xl text-ink-900">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-brand-300 to-brand-500 text-2xl text-ink-900 sm:h-14 sm:w-14 sm:text-3xl">
                 {r.sym}
               </span>
               <span className="mt-2.5 text-base font-bold text-ink-900">{r.hi}</span>
-              <span className="text-xs text-ink-500">
-                {r.en} · {r.west}
-              </span>
+              <span className="text-xs font-medium text-ink-700">{r.en}</span>
+              <span className="text-[11px] text-ink-400">{r.west}</span>
             </Link>
           ))}
         </div>
@@ -273,7 +272,7 @@ export default async function HomePage() {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <Link href="/book" className="kz-btn px-8 py-4 text-base">
+          <Link href="/book" className="kz-btn w-full px-8 py-4 text-base sm:w-auto">
             📹 Book Free Consultation Now
           </Link>
         </div>

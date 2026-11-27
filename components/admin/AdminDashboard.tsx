@@ -103,27 +103,27 @@ export function AdminDashboard() {
     <div className="min-h-screen">
       {/* Top bar */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-night-950/85 backdrop-blur-xl">
-        <div className="container-kz flex h-16 items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Logo size={34} tone="light" />
-            <span className="rounded-full border border-gold-400/30 bg-gold-400/10 px-2.5 py-0.5 text-xs font-semibold text-gold-300">
+        <div className="container-kz flex h-16 items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <Logo size={32} tone="light" />
+            <span className="hidden rounded-full border border-gold-400/30 bg-gold-400/10 px-2.5 py-0.5 text-xs font-semibold text-gold-300 sm:inline">
               Admin
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <button onClick={load} className="btn-ghost text-sm">
-              ↻ Refresh
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            <button onClick={load} className="btn-ghost px-3 text-sm sm:px-6" aria-label="Refresh">
+              ↻<span className="hidden sm:inline"> Refresh</span>
             </button>
-            <button onClick={logout} className="btn-secondary text-sm">
+            <button onClick={logout} className="btn-secondary px-3.5 py-2 text-sm sm:px-6 sm:py-3">
               Log out
             </button>
           </div>
         </div>
       </header>
 
-      <div className="container-kz py-8">
+      <div className="container-kz py-6 sm:py-8">
         {/* Stats */}
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <Stat label="Total bookings" value={stats.total} />
           <Stat label="Pending" value={stats.pending} accent="amber" />
           <Stat label="Confirmed" value={stats.confirmed} accent="emerald" />
@@ -131,12 +131,12 @@ export function AdminDashboard() {
         </div>
 
         {/* Tabs */}
-        <div className="mt-8 flex gap-2 border-b border-white/10">
+        <div className="kz-scroll mt-8 flex gap-1 overflow-x-auto border-b border-white/10 sm:gap-2">
           {(["bookings", "slots"] as const).map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium capitalize transition ${
+              className={`-mb-px shrink-0 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium capitalize transition sm:px-4 ${
                 tab === t
                   ? "border-gold-400 text-gold-300"
                   : "border-transparent text-slate-400 hover:text-white"
@@ -181,8 +181,8 @@ function Stat({
       ? "text-gold-300"
       : "text-white";
   return (
-    <div className="card">
-      <div className={`font-display text-3xl font-bold ${color}`}>{value}</div>
+    <div className="card p-4 sm:p-6">
+      <div className={`font-display text-2xl font-bold sm:text-3xl ${color}`}>{value}</div>
       <div className="mt-1 text-sm text-slate-400">{label}</div>
     </div>
   );
@@ -296,9 +296,9 @@ function BookingsPanel({
 
       <div className="space-y-3">
         {filtered.map((b) => (
-          <div key={b.id} className="card">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="min-w-0">
+          <div key={b.id} className="card p-4 sm:p-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div className="min-w-0 break-words">
                 <div className="flex items-center gap-2">
                   <h3 className="font-display text-lg font-semibold text-white">
                     {b.name}
@@ -330,7 +330,7 @@ function BookingsPanel({
                 </p>
               </div>
 
-              <div className="flex shrink-0 flex-col items-stretch gap-2">
+              <div className="flex w-full shrink-0 flex-col items-stretch gap-2 sm:w-auto">
                 <a
                   href={waLink(b.phone, b.name, b.slot?.startsAt, b.slot?.endsAt)}
                   target="_blank"

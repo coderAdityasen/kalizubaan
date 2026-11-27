@@ -16,7 +16,7 @@ export function Footer() {
     <footer className="mt-20">
       {/* Trust strip */}
       <div className="border-y border-gray-200 bg-brand-50">
-        <div className="container-kz grid grid-cols-2 gap-6 py-8 md:grid-cols-4">
+        <div className="container-kz grid grid-cols-1 gap-5 py-8 min-[420px]:grid-cols-2 md:grid-cols-4">
           {trustBadges.map((b) => (
             <div key={b.title} className="flex items-center gap-3">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-brand-400 bg-white text-xl">
@@ -33,7 +33,7 @@ export function Footer() {
 
       <div className="bg-ink-900 text-white">
         <div className="container-kz py-14">
-          <div className="grid gap-10 md:grid-cols-4">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <Logo size={40} tone="light" />
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
