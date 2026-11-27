@@ -1,0 +1,54 @@
+// Kalizubaan database schema
+// Default: SQLite (zero-config). For production, change provider to
+// "postgresql" and point DATABASE_URL at your hosted database.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  // Pooled connection (PgBouncer, port 6543) — used by the app at runtime.
+  url       = env("DATABASE_URL")
+  // Direct connection (port 5432) — used by Prisma for migrations / db push.
+  directUrl = env("DIRECT_URL")
+}
+
+/// A single bookable time slot created by the admin for the astrologer.
+model Slot {
+  id        String   @id @default(cuid())
+  startsAt  DateTime // when the session starts
+  endsAt    DateTime // when the session ends (15 min for the free session)
+  isBooked  Boolean  @default(false)
+  isActive  Boolean  @default(true) // admin can hide a slot without deleting
+  createdAt DateTime @default(now())
+
+  booking Booking?
+
+  @@index([startsAt])
+  @@index([isBooked, isActive])
+}
+
+/// A free consultation booked by a visitor (no signup required).
+model Booking {
+  id        String        @id @default(cuid())
+  name      String
+  phone     String // WhatsApp number provided by the visitor
+  concern   String? // optional: what they want guidance on
+  status    BookingStatus @default(PENDING)
+  notified  Boolean       @default(false) // whether admin WhatsApp alert was sent
+  createdAt DateTime      @default(now())
+
+  slotId String @unique
+  slot   Slot   @relation(fields: [slotId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+enum BookingStatus {
+  PENDING // booked, awaiting astrologer confirmation
+  CONFIRMED // astrologer confirmed, call scheduled
+  COMPLETED // session finished
+  CANCELLED // cancelled by user or admin
+}
