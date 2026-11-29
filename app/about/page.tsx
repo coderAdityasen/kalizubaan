@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { CtaBand } from "@/components/CtaBand";
 import { AstrologerCard } from "@/components/AstrologerCard";
 import { siteConfig } from "@/lib/site";
 import { trustBadges } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "About Kalizubaan — Talk to a Real Vedic Astrologer",
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
+  title: "About Us — Talk to a Real Vedic Astrologer",
   description:
-    "Kalizubaan connects you with an experienced Vedic astrologer over a private video call. Honest guidance on marriage, career, love and life — free.",
-  alternates: { canonical: "/about" },
-};
+    "Kalizubaan connects you with an experienced Vedic astrologer over a private video call. Honest guidance on marriage, career, love and life. First session free.",
+});
 
 export default function AboutPage() {
   return (
@@ -28,8 +29,8 @@ export default function AboutPage() {
               deserves honest, caring guidance from a real astrologer.
             </p>
             <p className="leading-relaxed">
-              Many people today get confused by chatbots, long forms and hidden
-              charges. We keep it simple: you talk{" "}
+              Many people today get confused by chatbots, long forms and unclear
+              pricing. We keep it simple: you talk{" "}
               <strong>face-to-face on a video call</strong> with an experienced
               Vedic astrologer. No sign-up, no app, no catch.
             </p>

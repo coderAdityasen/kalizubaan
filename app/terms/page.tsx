@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/terms",
   title: "Terms & Conditions",
   description:
-    "The terms governing your use of Kalizubaan's free astrology video consultation service.",
-  alternates: { canonical: "/terms" },
-};
+    "The terms governing your use of Kalizubaan's astrology video consultation service, including the free first session.",
+});
 
 export default function TermsPage() {
   return (

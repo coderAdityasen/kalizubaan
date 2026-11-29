@@ -19,28 +19,17 @@ export const metadata: Metadata = {
   publisher: siteConfig.name,
   applicationName: siteConfig.name,
   category: "Astrology",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
-    url: siteConfig.url,
     siteName: siteConfig.name,
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.shortDescription,
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name} — free astrologer video consultation`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.shortDescription,
-    images: ["/og-image.svg"],
   },
   robots: {
     index: true,
@@ -63,8 +52,9 @@ function StructuredData() {
     name: siteConfig.name,
     description: siteConfig.longDescription,
     url: siteConfig.url,
-    image: `${siteConfig.url}/og-image.svg`,
-    priceRange: "Free",
+    inLanguage: ["en-IN", "hi-IN"],
+    image: `${siteConfig.url}/opengraph-image`,
+    priceRange: "First session free",
     serviceType: "Astrology Consultation",
     areaServed: "IN",
     founder: { "@type": "Person", name: siteConfig.author.name },
@@ -72,7 +62,7 @@ function StructuredData() {
       "@type": "Offer",
       price: "0",
       priceCurrency: "INR",
-      description: "Free astrology consultation on video call",
+      description: "First astrology consultation (up to 15 minutes) free on video call",
     },
   };
   const website = {
@@ -80,10 +70,11 @@ function StructuredData() {
     "@type": "WebSite",
     name: siteConfig.name,
     url: siteConfig.url,
+    inLanguage: ["en-IN", "hi-IN"],
     potentialAction: {
       "@type": "ReserveAction",
       target: `${siteConfig.url}/book`,
-      name: "Book a free astrology session",
+      name: "Book your free first astrology session",
     },
   };
   return (
@@ -100,7 +91,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang={siteConfig.htmlLang}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

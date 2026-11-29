@@ -1,15 +1,16 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { CtaBand } from "@/components/CtaBand";
 import { steps } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "How It Works — Talk to Astrologer on Video Call in 4 Easy Steps",
+export const metadata: Metadata = pageMetadata({
+  path: "/how-it-works",
+  title: "How It Works — Book an Astrologer in 4 Easy Steps",
   description:
-    "Book a free astrology video consultation in under a minute: choose a time, share your name and WhatsApp number, get confirmation, and talk to the astrologer.",
-  alternates: { canonical: "/how-it-works" },
-};
+    "Book your free first astrology video session in under a minute: choose a time, share your name and WhatsApp number, get confirmation, and talk to the astrologer.",
+});
 
 export default function HowItWorksPage() {
   return (
@@ -17,7 +18,7 @@ export default function HowItWorksPage() {
       <PageHeader
         eyebrow="How It Works"
         title="Talk to an astrologer in 4 easy steps"
-        subtitle="No app, no account, no payment. कुछ ही मिनटों में बुकिंग करें।"
+        subtitle="No app, no account, no payment to book. कुछ ही मिनटों में बुकिंग करें।"
       />
       <section className="container-kz py-14">
         <ol className="relative ml-5 max-w-3xl space-y-6 border-l-2 border-dashed border-brand-400 pl-8 sm:mx-auto sm:pl-10">

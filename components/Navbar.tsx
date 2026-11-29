@@ -28,9 +28,9 @@ export function Navbar() {
       <div className="bg-ink-900 text-white">
         <div className="container-kz flex h-9 items-center justify-center gap-6 text-[11px] sm:justify-between sm:text-xs">
           <p className="min-w-0 truncate">
-            🙏 <span>ज्योतिषी से सीधी बात करें</span>
+            🙏 <span lang="hi">ज्योतिषी से सीधी बात करें</span>
             <span className="mx-2 text-brand-400">•</span>
-            Free consultation on video call
+            First session free on video call
           </p>
           <p className="hidden items-center gap-4 text-white/80 sm:flex">
             <span>🔒 100% Private</span>

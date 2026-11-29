@@ -3,7 +3,7 @@ import { GenieMark } from "./Logo";
 
 export function CtaBand({
   title = "Apne sawalon ke jawab paayein — aaj hi",
-  subtitle = "Talk to an experienced astrologer on a free video call. No sign-up, no charges.",
+  subtitle = "Talk to an experienced astrologer on a video call — your first session (up to 15 min) is free. No sign-up needed.",
 }: {
   title?: string;
   subtitle?: string;

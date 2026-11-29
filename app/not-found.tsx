@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { GenieMark } from "@/components/Logo";
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description:
+    "This page could not be found. Go back to the Kalizubaan home page or book a free first astrology video session.",
+  robots: { index: false, follow: false },
+};
 
 export default function NotFound() {
   return (

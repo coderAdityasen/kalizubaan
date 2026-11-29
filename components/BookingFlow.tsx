@@ -168,11 +168,16 @@ export function BookingFlow({ initialSlots = [] }: { initialSlots?: PublicSlot[]
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button onClick={() => refresh(true)} className="kz-btn-outline">↻ Check again</button>
           <a
-            href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
-              "Namaste Kalizubaan, I'd like to book a free astrology consultation.",
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={
+              siteConfig.whatsappNumber
+                ? `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
+                    "Namaste Kalizubaan, I'd like to book a free first astrology consultation.",
+                  )}`
+                : "/contact"
+            }
+            {...(siteConfig.whatsappNumber
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
             className="kz-btn-green"
           >
             💬 Message on WhatsApp
@@ -444,7 +449,7 @@ export function BookingFlow({ initialSlots = [] }: { initialSlots?: PublicSlot[]
             </div>
           </div>
           <div className="mt-4 flex items-center justify-between rounded-xl bg-emerald-50 px-4 py-3 ring-1 ring-emerald-200">
-            <span className="text-sm text-emerald-900">Consultation fee</span>
+            <span className="text-sm text-emerald-900">First session (up to 15 min)</span>
             <span className="text-lg font-extrabold text-emerald-700">FREE</span>
           </div>
         </div>

@@ -93,7 +93,7 @@ export function Footer() {
           </div>
 
           <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-center text-xs text-white/45 sm:flex-row sm:text-left">
-            <p>© {year} {siteConfig.name}. All rights reserved.</p>
+            <p>{`© ${year} ${siteConfig.name}. All rights reserved.`}</p>
             <p>
               Designed &amp; developed by{" "}
               <a href={`mailto:${siteConfig.author.email}`} className="font-medium text-white/80 hover:text-brand-400">

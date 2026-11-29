@@ -133,7 +133,7 @@ export const testimonials = [
 export const faqs = [
   {
     q: "Is the astrology consultation really free?",
-    a: "Yes. Booking a consultation with our astrologer is free — no hidden charges and no card or payment details needed.",
+    a: "Your first session (up to 15 minutes) is free — no card or payment details needed to book. If you'd like to continue after that, any further session is optional and its price is shared with you before you decide.",
   },
   {
     q: "Do I need to create an account or sign up?",
@@ -168,6 +168,6 @@ export const faqs = [
 export const trustBadges = [
   { icon: "🔒", title: "Private & Confidential", desc: "Your details stay 100% private" },
   { icon: "🧑‍🏫", title: "Experienced Astrologer", desc: "Authentic Vedic guidance" },
-  { icon: "🎁", title: "Free Consultation", desc: "No charges, no card needed" },
+  { icon: "🎁", title: "First Session Free", desc: "Up to 15 min, no card needed" },
   { icon: "⚡", title: "No Sign-up", desc: "Book in under a minute" },
 ] as const;

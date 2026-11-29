@@ -1,14 +1,33 @@
 // Central site configuration — edit business details here in one place.
 
+// Canonical production origin. The apex (kalizubaan.fun) 308-redirects to www,
+// so www is the canonical host for metadataBase, canonicals, sitemap, robots
+// and JSON-LD. If NEXT_PUBLIC_SITE_URL is set to the bare apex, it is
+// normalised to www so a mis-set env var can't re-introduce a host mismatch.
+const DEFAULT_SITE_URL = "https://www.kalizubaan.fun";
+
+function resolveSiteUrl(): string {
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).trim();
+  try {
+    const u = new URL(raw);
+    if (u.hostname === "kalizubaan.fun") u.hostname = "www.kalizubaan.fun";
+    return u.origin;
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
+}
+
 export const siteConfig = {
   name: "Kalizubaan",
-  tagline: "Talk to Astrologer Online — Free Consultation on Video Call",
+  tagline: "Talk to Astrologer Online, First Session Free",
   shortDescription:
-    "Talk to an experienced Vedic astrologer on a live video call — free. Get answers on marriage, love, career, kundli, manglik dosh and more. No sign-up needed.",
+    "Talk to an experienced Vedic astrologer on a live video call. First session (up to 15 min) free. Marriage, love, career, kundli & more. No sign-up.",
   longDescription:
-    "Kalizubaan is a free online astrology consultation service where you talk face-to-face with an experienced Vedic astrologer over a private video call. Ask about shaadi, love problems, career and naukri, business, kundli dosh, sade sati and your future. No account, no sign-up — just choose a time, share your name and WhatsApp number, and we'll confirm your consultation.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    "Kalizubaan is an online astrology consultation service where you talk face-to-face with an experienced Vedic astrologer over a private video call. Your first session of up to 15 minutes is free. Ask about shaadi, love problems, career and naukri, business, kundli dosh, sade sati and your future. No account, no sign-up — just choose a time, share your name and WhatsApp number, and we'll confirm your consultation.",
+  url: resolveSiteUrl(),
   locale: "en_IN",
+  // Language tag for <html lang>. Pages are English with Hindi/Hinglish phrases.
+  htmlLang: "en-IN",
   // Used only in the Privacy Policy / Terms (legal), not shown in the UI.
   freeSessionMinutes: 15,
   author: {
@@ -16,7 +35,16 @@ export const siteConfig = {
     email: "developer.adityasen@gmail.com",
   },
   // Business WhatsApp (digits only, international format).
-  whatsappNumber: process.env.ADMIN_WHATSAPP_NUMBER || "919876543210",
+  // NOTE: this module is also bundled into client components (BookingFlow), and
+  // a non-NEXT_PUBLIC_ env var is `undefined` in the browser. So the public number
+  // must come from NEXT_PUBLIC_WHATSAPP_NUMBER (ADMIN_WHATSAPP_NUMBER is still
+  // honoured server-side for booking alerts). No dummy fallback: when nothing is
+  // configured the value is "" and the UI hides the WhatsApp links.
+  whatsappNumber: (
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ||
+    process.env.ADMIN_WHATSAPP_NUMBER ||
+    ""
+  ).replace(/\D/g, ""),
 
   // ---- Your astrologer's public profile (edit these) ----
   astrologer: {
@@ -38,7 +66,7 @@ export const siteConfig = {
     "free astrology consultation",
     "astrologer on video call",
     "online jyotish",
-    "best astrologer in India",
+    "experienced astrologer India",
     "free kundli consultation",
     "kundli matching",
     "shaadi kab hogi",

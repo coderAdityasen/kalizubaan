@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/disclaimer",
   title: "Disclaimer",
   description:
     "Important disclaimer regarding the astrology guidance provided by Kalizubaan.",
-  alternates: { canonical: "/disclaimer" },
-};
+});
 
 export default function DisclaimerPage() {
   return (
