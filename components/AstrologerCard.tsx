@@ -45,7 +45,7 @@ export function AstrologerCard({ compact = false }: { compact?: boolean }) {
       <div className="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50 px-5 py-3">
         <p className="text-sm">
           <span className="font-bold text-emerald-700">FREE</span>
-          <span className="ml-1.5 text-ink-500">consultation</span>
+          <span className="ml-1.5 text-ink-500">first session (15 min)</span>
         </p>
         <Link href="/book" className="kz-btn-green px-5 py-2 text-sm">
           Book Now
