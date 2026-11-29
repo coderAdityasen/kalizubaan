@@ -1,15 +1,16 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { CtaBand } from "@/components/CtaBand";
 import { services, popularQuestions } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Astrology Services — Marriage, Love, Career, Kundli & Dosh Nivaran",
+export const metadata: Metadata = pageMetadata({
+  path: "/services",
+  title: "Astrology Services — Marriage, Love, Career & Kundli",
   description:
-    "Free astrology consultation for marriage, love problems, career and naukri, business, kundli reading, manglik dosh, sade sati and Vedic remedies.",
-  alternates: { canonical: "/services" },
-};
+    "Astrology consultation (first session free) for marriage, love problems, career and naukri, business, kundli reading, manglik dosh, sade sati and Vedic remedies.",
+});
 
 export default function ServicesPage() {
   return (

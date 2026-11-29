@@ -1,26 +1,29 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact Kalizubaan — Book a Consultation or Ask a Question",
+export const metadata: Metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact Us — Book or Ask a Question",
   description:
-    "Contact Kalizubaan to book a free astrology video consultation, chat on WhatsApp, or email us for business queries.",
-  alternates: { canonical: "/contact" },
-};
+    "Contact Kalizubaan to book your free first astrology video session, chat on WhatsApp, or email us for business queries.",
+});
 
 export default function ContactPage() {
-  const waHref = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
-    "Namaste Kalizubaan, I'd like to know more about the free astrology consultation.",
-  )}`;
+  const waHref = siteConfig.whatsappNumber
+    ? `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
+        "Namaste Kalizubaan, I'd like to know more about the free first astrology consultation.",
+      )}`
+    : `mailto:${siteConfig.author.email}`;
 
   const cards = [
     {
       icon: "📹",
       title: "Book a consultation",
       desc: "The quickest way to talk to our astrologer.",
-      cta: <Link href="/book" className="kz-btn mt-5 w-full">Book Free Consultation</Link>,
+      cta: <Link href="/book" className="kz-btn mt-5 w-full">Book Free First Session</Link>,
     },
     {
       icon: "💬",

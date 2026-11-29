@@ -3,8 +3,23 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
+  // The old Kali Zubaan blog/author URLs no longer exist. Send them to the
+  // closest live pages (308 permanent) instead of hard 404s. If you'd rather keep
+  // the old content, restore /blog and drop these.
+  async redirects() {
+    return [
+      { source: "/blog", destination: "/", permanent: true },
+      { source: "/blog/:path*", destination: "/", permanent: true },
+      { source: "/author/:path*", destination: "/about", permanent: true },
+    ];
+  },
   async headers() {
     return [
+      {
+        // Belt-and-braces for the admin area (also set via metadata).
+        source: "/admin/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
       {
         source: "/(.*)",
         headers: [

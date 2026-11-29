@@ -34,12 +34,13 @@ cp .env.example .env
 
 | Variable | What it is |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Your public URL (e.g. `https://kalizubaan.com`) |
+| `NEXT_PUBLIC_SITE_URL` | Your canonical public URL — the host that actually serves the site (e.g. `https://www.kalizubaan.fun`) |
 | `DATABASE_URL` | Supabase **pooled** connection string (port 6543, add `?pgbouncer=true`) |
 | `DIRECT_URL` | Supabase **direct** connection string (port 5432) |
 | `ADMIN_PASSWORD` | Password to log into `/admin` |
 | `ADMIN_SESSION_SECRET` | Long random string that signs the admin cookie |
 | `ADMIN_WHATSAPP_NUMBER` | Your WhatsApp number for booking alerts (digits only, e.g. `9198...`) |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Same number, exposed to the browser for the "Message on WhatsApp" links (must be `NEXT_PUBLIC_`) |
 | `WHATSAPP_CLOUD_API_TOKEN` | *(optional)* for automated WhatsApp sending |
 | `WHATSAPP_PHONE_NUMBER_ID` | *(optional)* WhatsApp Cloud API phone number ID |
 

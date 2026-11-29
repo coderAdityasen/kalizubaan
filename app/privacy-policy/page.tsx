@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { siteConfig } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/privacy-policy",
   title: "Privacy Policy",
   description:
     "How Kalizubaan collects, uses and protects your information when you book an astrology consultation.",
-  alternates: { canonical: "/privacy-policy" },
-};
+});
 
 export default function PrivacyPage() {
   return (

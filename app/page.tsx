@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { GenieMark } from "@/components/Logo";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { AstrologerCard } from "@/components/AstrologerCard";
 import { SectionTitle } from "@/components/PageHeader";
 import { CtaBand } from "@/components/CtaBand";
@@ -19,11 +21,16 @@ import {
   trustBadges,
 } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: `Talk to Astrologer Free on Video Call | ${siteConfig.name}`,
-  description: siteConfig.shortDescription,
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title: "Talk to Astrologer Online — First Session Free | Kalizubaan",
+  description:
+    siteConfig.shortDescription,
+  absoluteTitle: true,
+});
+
+// Same FAQ data as /faq; JSON-LD must match what is visibly rendered here.
+const homeFaqs = faqs.slice(0, 6);
 
 const bookHref = (topic: string) => `/book?topic=${encodeURIComponent(topic)}`;
 
@@ -36,6 +43,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <FaqJsonLd items={homeFaqs} />
       {/* ================= HERO ================= */}
       <section className="relative overflow-hidden bg-gradient-to-br from-brand-300 via-brand-400 to-brand-500">
         <div className="kz-dots absolute inset-0" />
@@ -54,12 +62,12 @@ export default async function HomePage() {
               </span>{" "}
               on Video Call
             </h1>
-            <p className="mt-4 text-lg font-semibold text-ink-800 sm:text-xl">
+            <p lang="hi" className="mt-4 text-lg font-semibold text-ink-800 sm:text-xl">
               ज्योतिषी से सीधी बात करें — अपनी समस्या का समाधान पाएं
             </p>
             <p className="mt-3 max-w-xl text-[15px] text-ink-800/85 sm:text-base">
               Shaadi, love, career, naukri, business, kundli dosh — ask an
-              experienced Vedic astrologer face-to-face. No sign-up, no charges.
+              experienced Vedic astrologer face-to-face. No sign-up. First session (up to 15 min) is free.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
@@ -73,7 +81,7 @@ export default async function HomePage() {
             <NextAvailableBadge slot={slots[0]} />
 
             <ul className="mt-7 grid max-w-md grid-cols-1 gap-x-4 gap-y-2 text-sm font-medium text-ink-900 min-[380px]:grid-cols-2">
-              {["100% Free consultation", "Real Vedic astrologer", "Hindi & English", "Private & confidential"].map(
+              {["First session free (15 min)", "Real Vedic astrologer", "Hindi & English", "Private & confidential"].map(
                 (t) => (
                   <li key={t} className="flex items-center gap-2">
                     <span className="grid h-5 w-5 place-items-center rounded-full bg-ink-900 text-[10px] text-brand-400">✓</span>
@@ -327,7 +335,7 @@ export default async function HomePage() {
       <section className="container-kz py-16">
         <SectionTitle hindi="अक्सर पूछे जाने वाले सवाल" title="Frequently asked questions" />
         <div className="mt-10">
-          <FaqAccordion items={faqs.slice(0, 6)} />
+          <FaqAccordion items={homeFaqs} />
         </div>
         <p className="mt-6 text-center text-sm text-ink-600">
           More questions?{" "}

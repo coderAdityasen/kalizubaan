@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+// Never index the admin area (login + dashboard). No canonical on purpose.
+export const metadata: Metadata = {
+  title: "Admin",
+  robots: { index: false, follow: false, nocache: true },
+};
+
 // The admin panel keeps its own dark theme, separate from the public site.
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
